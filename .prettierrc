@@ -1,0 +1,13 @@
+{
+	"semi": false,
+	"singleQuote": true,
+	"useTabs": true,
+	"tabWidth": 4,
+	"plugins": [
+		"prettier-plugin-organize-imports",
+		"prettier-plugin-organize-attributes",
+		"prettier-plugin-tailwindcss"
+	],
+	"trailingComma": "es5",
+	"tailwindFunctions": ["cn", "cva"]
+}
