@@ -45,6 +45,22 @@
     --radius-2xl: calc(var(--radius) * 1.8);
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --color-omega: var(--color-gray-500);
+    --color-alpha: var(--color-green-500);
+    --color-a: var(--color-green-500);
+    --color-bravo: var(--color-blue-500);
+    --color-b: var(--color-blue-500);
+    --color-charlie: var(--color-yellow-500);
+    --color-c: var(--color-yellow-500);
+    --color-delta: var(--color-red-500);
+    --color-d: var(--color-red-500);
+    --color-echo: var(--color-purple-500);
+    --color-e: var(--color-purple-500);
+    --color-police: var(--color-blue-500);
+    --color-fire: var(--color-red-500);
+    --color-ems: var(--color-green-500);
 }
 
 :root {
