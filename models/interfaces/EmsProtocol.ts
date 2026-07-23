@@ -194,7 +194,7 @@ export interface EmsProtocol {
 	name: string
 	shortName: string
 	defaultCode: string
-	preSend?: ('arrest' | 'unconscious' | 'multiple-patients')[]
+	preSend?: ('agonal' | 'arrest' | 'unconscious' | 'multiple-patients')[]
 	definitions: ProtocolDefinition[]
 	subChiefComplaints?: SubChiefComplaint[]
 	questions: ProtocolQuestion[]

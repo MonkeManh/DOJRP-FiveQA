@@ -1,6 +1,6 @@
 use std::time::{Duration, Instant};
 
-use tauri::{AppHandle, Emitter};
+use tauri::{AppHandle, Emitter, Manager};
 use tiny_http::{Header, Response, Server};
 
 // Discord's OAuth2 client rejects any redirect_uri that isn't http(s) — no
@@ -25,11 +25,19 @@ Redirecting…
 </body>
 </html>"#;
 
+// window.close() is only honored by browsers when the tab was opened via
+// window.open() from script, or when its session history has a single
+// entry. Neither holds here: the OS opened this tab directly (not via
+// script), and Discord's own redirect to /callback already adds a second
+// history entry before this page's script runs. That's a spec-level rule,
+// not something a page can work around — so this doesn't attempt close()
+// at all. "Return to the app" is instead handled server-side by focusing
+// the main window once /complete is hit (see below).
 const COMPLETE_HTML: &str = r#"<!doctype html>
 <html>
+<title>FiveQA Authentication</title>
 <body>
 You're signed in — you can close this tab and return to FiveQA.
-<script>window.close()</script>
 </body>
 </html>"#;
 
@@ -70,6 +78,14 @@ pub fn start_discord_oauth_listener(app: AppHandle) -> Result<(), String> {
             if let Some(query) = url.strip_prefix("/complete?") {
                 let _ = request.respond(html_response(COMPLETE_HTML));
                 let _ = app.emit(OAUTH_CALLBACK_EVENT, Some(query.to_string()));
+                // Closing the browser tab isn't reliably scriptable (see
+                // COMPLETE_HTML), so bring the app window to the front
+                // ourselves — that's the part of "return to FiveQA" we can
+                // actually guarantee.
+                if let Some(window) = app.get_webview_window("main") {
+                    let _ = window.unminimize();
+                    let _ = window.set_focus();
+                }
                 return;
             } else if url.starts_with("/callback") {
                 let _ = request.respond(html_response(CALLBACK_HTML));

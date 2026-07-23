@@ -11,6 +11,7 @@ import {
 } from '@/components/ui/select'
 import { Spinner } from '@/components/ui/spinner'
 import { Ambulance, Flame, MapPin, Search, Shield, User } from 'lucide-react'
+import type { Route } from 'next'
 import { useRouter } from 'next/navigation'
 import { useMemo, useState } from 'react'
 
@@ -184,7 +185,9 @@ export default function CallListTab() {
 								<button
 									type="button"
 									onClick={() =>
-										router.push(`/calls?callId=${call.id}`)
+										router.push(
+											`/calls?callId=${call.id}` as Route
+										)
 									}
 									className="border-border bg-card hover:bg-accent flex w-full items-center gap-4 rounded-lg border p-4 text-left transition-colors"
 								>

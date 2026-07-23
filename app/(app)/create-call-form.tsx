@@ -18,6 +18,7 @@ import {
 } from '@/components/ui/select'
 import { Separator } from '@/components/ui/separator'
 import { Switch } from '@/components/ui/switch'
+import { createCall } from '@/lib/calls'
 import { handleInputKeydown, handleKeyDown } from '@/lib/domUtils'
 import {
 	buildSearchIndex,
@@ -37,6 +38,7 @@ import {
 	Shield,
 	XCircle,
 } from 'lucide-react'
+import type { Route } from 'next'
 import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
@@ -186,10 +188,31 @@ export default function CreateCallForm() {
 
 		setIsSubmitting(true)
 		try {
-			// placeholder for actual API call to create a dispatch record
-			let result
-			toast.success(`Call ${result?.runNumber} created.`)
-			router.push(`/calls?callId=${result?.id}`)
+			const runNumber = await createCall({
+				location: newDispatch.location,
+				municipality: newDispatch.municipality,
+				municipalityType: newDispatch.municipalityType,
+				building: newDispatch.building,
+				floor: newDispatch.floor,
+				aptUnit: newDispatch.aptUnit,
+				crossStreets: newDispatch.crossStreets,
+				locName: newDispatch.locName,
+				description: newDispatch.description,
+				notes: newDispatch.notes,
+				callerNumber: newDispatch.callerNumber,
+				callerName: newDispatch.callerName,
+				isLocalCaller: newDispatch.isLocalCaller,
+				isCallTransfer: newDispatch.isCallTransfer,
+				isReferral: newDispatch.isReferral,
+				isSavedLocation: newDispatch.isSavedLocation,
+				savedLocationId: newDispatch.savedLocationId,
+				locationType: newDispatch.locationType,
+				service: newDispatch.service,
+			})
+			toast.success('Call created.')
+			router.push(
+				`/call?runNumber=${encodeURIComponent(runNumber)}` as Route
+			)
 		} catch (err) {
 			setIsSubmitting(false)
 			toast.error(

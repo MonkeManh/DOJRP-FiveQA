@@ -17,7 +17,7 @@ export const EMS_PROTOCOL_04: EmsProtocol = {
 	shortName: 'Assault',
 	defaultCode: '04B03',
 	definitions: [],
-	preSend: ['arrest', 'unconscious', 'multipleVictims'],
+	preSend: ['arrest', 'unconscious', 'multiple-patients'],
 	subChiefComplaints: [
 		{
 			name: 'Assault',
